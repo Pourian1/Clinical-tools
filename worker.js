@@ -1,7 +1,9 @@
 export default {
   async fetch(request, env) {
+    const token = (env.BOT_TOKEN || "").trim();
+
     if (request.method !== "POST") {
-      return new Response("OK");
+      return new Response(`OK | token:${token.length > 10 ? "set" : "missing"}`);
     }
 
     let update;
@@ -24,8 +26,8 @@ export default {
         "🩸 CBC Interpreter\n\n" +
         "امیدوارم به کارت بیاد! ❤️";
 
-      await fetch(
-        `https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`,
+      const res = await fetch(
+        `https://api.telegram.org/bot${token}/sendMessage`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -45,6 +47,11 @@ export default {
           })
         }
       );
+
+      if (!res.ok) {
+        const errText = await res.text();
+        console.error("sendMessage failed", res.status, errText);
+      }
     }
 
     return new Response("OK");
