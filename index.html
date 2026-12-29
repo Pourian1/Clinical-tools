@@ -173,6 +173,55 @@
     }
     footer p { margin: 4px 0; }
     .copy { direction: ltr; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.74rem; opacity: 0.85; }
+    .pwa-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 11px;
+      background: linear-gradient(155deg, rgba(20, 184, 166, 0.10), rgba(225, 29, 72, 0.08)), var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 12px 13px;
+      font-size: 0.84rem;
+      color: #e4e4e7;
+    }
+    .pwa-banner.show { display: flex; }
+    .pwa-ic {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .pwa-ic img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .pwa-body { flex: 1; min-width: 0; }
+    .pwa-title { font-weight: 700; font-size: 0.88rem; margin: 0 0 2px; color: #fff; }
+    .pwa-text { margin: 0; color: #c4c4cc; font-size: 0.80rem; line-height: 1.55; }
+    .pwa-actions { display: flex; gap: 8px; margin-top: 8px; align-items: center; }
+    .pwa-btn {
+      appearance: none;
+      border: 1px solid rgba(20, 184, 166, 0.45);
+      background: rgba(20, 184, 166, 0.18);
+      color: #99f6e4;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .pwa-close {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #a1a1aa;
+      font-size: 1.2rem;
+      line-height: 1;
+      padding: 2px 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .pwa-close:hover { color: #fff; }
   </style>
 </head>
 <body>
@@ -226,6 +275,68 @@
       <p>ابزار آموزشی و پشتیبان تصمیم — جایگزین قضاوت بالینی یا لام خون محیطی نیست.</p>
       <p class="copy">© 2026 Mohammad Lakpourian</p>
     </footer>
+
+    <aside class="pwa-banner" id="pwa-banner" role="status" aria-live="polite">
+      <div class="pwa-ic"><img src="apple-touch-icon.png" alt=""></div>
+      <div class="pwa-body">
+        <p class="pwa-title">نصب روی صفحه اصلی گوشی</p>
+        <p class="pwa-text" id="pwa-text">برای دسترسی سریع مثل یک اپلیکیشن، از منوی مرورگر گزینه Add to Home Screen را بزنید.</p>
+        <div class="pwa-actions" id="pwa-actions" style="display:none">
+          <button type="button" class="pwa-btn" id="pwa-install-btn">نصب</button>
+        </div>
+      </div>
+      <button type="button" class="pwa-close" id="pwa-close" aria-label="بستن">×</button>
+    </aside>
   </main>
+  <script>
+    (function () {
+      var banner = document.getElementById('pwa-banner');
+      var txt = document.getElementById('pwa-text');
+      var actions = document.getElementById('pwa-actions');
+      var installBtn = document.getElementById('pwa-install-btn');
+      var closeBtn = document.getElementById('pwa-close');
+      if (!banner) return;
+
+      var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+      if (standalone) return;
+      try { if (window.localStorage.getItem('ct.pwa_dismissed') === '1') return; } catch (e) {}
+
+      var ua = (navigator.userAgent || '').toLowerCase();
+      var isIOS = /iphone|ipad|ipod/.test(ua);
+      if (isIOS && txt) {
+        txt.textContent = 'در سافاری، دکمه Share پایین صفحه را بزنید و گزینه Add to Home Screen را انتخاب کنید تا مثل اپ نصب شود.';
+      } else if (txt) {
+        txt.textContent = 'برای دسترسی سریع و تمام‌صفحه، می‌توانید از منوی مرورگر گزینه Add to Home Screen / Install را بزنید.';
+      }
+
+      var deferred = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferred = e;
+        if (actions) actions.style.display = 'flex';
+        banner.classList.add('show');
+      });
+      if (installBtn) {
+        installBtn.addEventListener('click', function () {
+          if (!deferred) return;
+          deferred.prompt();
+          deferred.userChoice.finally(function () {
+            deferred = null;
+            banner.classList.remove('show');
+          });
+        });
+      }
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+          banner.classList.remove('show');
+          try { window.localStorage.setItem('ct.pwa_dismissed', '1'); } catch (e) {}
+        });
+      }
+      window.addEventListener('appinstalled', function () {
+        banner.classList.remove('show');
+      });
+      banner.classList.add('show');
+    })();
+  </script>
 </body>
 </html>
