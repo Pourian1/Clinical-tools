@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09090b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>ابزارهای بالینی | Clinical Tools</title>
+  <style>
+    :root {
+      --bg: #07080b;
+      --surface: #111318;
+      --surface-hover: #171a22;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --teal: #14b8a6;
+      --teal-glow: rgba(20, 184, 166, 0.22);
+      --crimson: #e11d48;
+      --crimson-glow: rgba(225, 29, 72, 0.22);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(640px 420px at 85% 0%, rgba(20, 184, 166, 0.10), transparent 60%),
+        radial-gradient(640px 420px at 15% 100%, rgba(225, 29, 72, 0.11), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Vazirmatn", Tahoma, Arial, sans-serif;
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 28px 18px calc(36px + env(safe-area-inset-bottom));
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+    header {
+      text-align: center;
+      padding: 4px 6px 6px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .cards {
+      display: grid;
+      gap: 14px;
+    }
+    a.tool {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: linear-gradient(160deg, rgba(255,255,255,0.03), rgba(255,255,255,0.005)), var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+      position: relative;
+      overflow: hidden;
+      min-height: 120px;
+    }
+    a.tool:active { transform: scale(0.985); }
+    a.tool.abg:hover, a.tool.abg:focus-visible {
+      border-color: rgba(20, 184, 166, 0.55);
+      background: linear-gradient(160deg, var(--teal-glow), transparent 65%), var(--surface-hover);
+      outline: none;
+    }
+    a.tool.cbc:hover, a.tool.cbc:focus-visible {
+      border-color: rgba(225, 29, 72, 0.55);
+      background: linear-gradient(160deg, var(--crimson-glow), transparent 65%), var(--surface-hover);
+      outline: none;
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .badge-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+    .abg .badge-icon {
+      background: rgba(20, 184, 166, 0.14);
+      border: 1px solid rgba(20, 184, 166, 0.32);
+    }
+    .cbc .badge-icon {
+      background: rgba(225, 29, 72, 0.14);
+      border: 1px solid rgba(225, 29, 72, 0.32);
+    }
+    .t-fa {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .t-en {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      direction: ltr;
+      text-align: right;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      margin-top: 1px;
+    }
+    .go {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .abg .go { color: #5eead4; background: rgba(20, 184, 166, 0.14); }
+    .cbc .go { color: #fda4af; background: rgba(225, 29, 72, 0.14); }
+    .desc {
+      margin: 6px 0 10px;
+      color: #d4d4d8;
+      font-size: 0.89rem;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      direction: ltr;
+      justify-content: flex-start;
+    }
+    .tag {
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 6px;
+      padding-top: 8px;
+    }
+    footer p { margin: 4px 0; }
+    .copy { direction: ltr; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.74rem; opacity: 0.85; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>ابزارهای تفسیر بالینی</h1>
+      <p class="sub">یک ابزار را انتخاب کن تا مستقیماً باز شود</p>
+    </header>
+
+    <section class="cards" aria-label="Clinical Tools">
+      <a class="tool abg" href="https://pourian1.github.io/ABG-Interpreter/?v=1">
+        <div class="top">
+          <div class="title-group">
+            <div class="badge-icon" aria-hidden="true">🫁</div>
+            <div>
+              <h2 class="t-fa">مفسر ABG | VBG</h2>
+              <span class="t-en">Blood Gas &amp; Serial Trend</span>
+            </div>
+          </div>
+          <span class="go">باز کردن ←</span>
+        </div>
+        <p class="desc">تفسیر اسید–باز شریانی و وریدی، آنیون‌گپ، لاکتات و مقایسه سریالی ۲ تا ۵ نمونه با نمودار روند.</p>
+        <div class="tags">
+          <span class="tag">ABG / PVBG / CVBG</span>
+          <span class="tag">AG &amp; Delta Ratio</span>
+          <span class="tag">Serial Compare</span>
+        </div>
+      </a>
+
+      <a class="tool cbc" href="https://pourian1.github.io/CBC-Interpreter/?v=1">
+        <div class="top">
+          <div class="title-group">
+            <div class="badge-icon" aria-hidden="true">🩸</div>
+            <div>
+              <h2 class="t-fa">مفسر CBC | هماتولوژی</h2>
+              <span class="t-en">CBC Interpreter · v1.0</span>
+            </div>
+          </div>
+          <span class="go">باز کردن ←</span>
+        </div>
+        <p class="desc">تفسیر سه‌رده خونی، آنمی، سه‌ماهه بارداری، ANC با Bands، NRBC، IG، ARC/RPI، Ret-He و هشدارهای اورژانسی.</p>
+        <div class="tags">
+          <span class="tag">Mentzer &amp; GK</span>
+          <span class="tag">ANC / NRBC</span>
+          <span class="tag">RPI / Ret-He</span>
+        </div>
+      </a>
+    </section>
+
+    <footer>
+      <p>ابزار آموزشی و پشتیبان تصمیم — جایگزین قضاوت بالینی یا لام خون محیطی نیست.</p>
+      <p class="copy">© 2026 Mohammad Lakpourian</p>
+    </footer>
+  </main>
+</body>
+</html>
